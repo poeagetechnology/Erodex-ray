@@ -1,3 +1,4 @@
 # https://www.robotstxt.org/robotstxt.html
+# The production build replaces this file and adds a Sitemap line (see scripts/generate-seo.js).
 User-agent: *
-Disallow:
+Allow: /

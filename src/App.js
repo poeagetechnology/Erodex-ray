@@ -1,5 +1,16 @@
 import { useState } from 'react';
 import './App.css';
+import { erodeServiceTopics, faqs } from './data/faqs';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
 
 const WHATSAPP_NUMBER = '919842799800';
 
@@ -206,6 +217,7 @@ function App() {
           <a href="#services" onClick={closeMenu}>Services</a>
           <a href="#why-us" onClick={closeMenu}>Why Erode X-Ray</a>
           <a href="#service-area" onClick={closeMenu}>Service area</a>
+          <a href="#faq" onClick={closeMenu}>FAQ</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
           <a className="nav-whatsapp" href={whatsappUrl('Hello Erode X-Ray, I would like to enquire about your services.')} target="_blank" rel="noreferrer">
             <Icon name="whatsapp" size={17} /> WhatsApp
@@ -220,7 +232,7 @@ function App() {
           <div className="hero-content page-width">
             <div className="hero-copy">
               <p className="hero-kicker"><span /> MOBILE DIAGNOSTIC IMAGING · ERODE, TAMIL NADU</p>
-              <h1>20 years of experience.<br />X-ray care at <em>your doorstep.</em></h1>
+              <h1>20 years of experience.<br />Home X-ray service in Erode, <em>at your doorstep.</em></h1>
               <p className="hero-description">
                 Professional mobile X-ray services coordinated for your home, hospital or bedside — with care shaped around patient convenience.
               </p>
@@ -312,6 +324,20 @@ function App() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="erode-topics section-pad" aria-labelledby="erode-topics-title">
+          <div className="page-width">
+            <div className="section-heading">
+              <div><SectionEyebrow>X-RAY SERVICES IN ERODE</SectionEyebrow><h2 id="erode-topics-title">Mobile X-ray services in Erode, <em>made convenient.</em></h2></div>
+              <p>Erode X-Ray helps patients, families and healthcare facilities in Erode access home, bedside and mobile imaging support.</p>
+            </div>
+            <ul className="erode-topic-grid">
+              {erodeServiceTopics.map(([title, text]) => (
+                <li key={title}><h3>{title}</h3><p>{text}</p><a className="text-link" href="#appointment">Enquire now <Icon name="arrow" size={16} /></a></li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -427,6 +453,22 @@ function App() {
           </div>
         </section>
 
+        <section className="faq-section section-pad" id="faq" aria-labelledby="faq-title">
+          <div className="page-width faq-layout">
+            <div>
+              <SectionEyebrow>FREQUENTLY ASKED QUESTIONS</SectionEyebrow>
+              <h2 id="faq-title">X-ray in Erode: <em>your questions answered.</em></h2>
+              <p className="faq-intro">Can’t find what you’re looking for? <a href="#contact">Contact our team</a>.</p>
+            </div>
+            <div className="faq-list">
+              {faqs.map(({ question, answer }) => (
+                <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+              ))}
+            </div>
+          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        </section>
+
         <section className="appointment-section section-pad" id="appointment">
           <div className="page-width appointment-layout">
             <div className="appointment-copy">
@@ -477,8 +519,8 @@ function App() {
             <p>20 years of experience, bringing professional X-ray services closer to your home and bedside.</p>
             <a className="footer-contact-link" href="https://wa.me/919842799800" target="_blank" rel="noreferrer"><Icon name="whatsapp" size={18} /> +91 98427 99800</a>
           </div>
-          <div className="footer-column"><h3>Explore</h3><a href="#about">About us</a><a href="#services">Our services</a><a href="#why-us">Why choose us</a><a href="#service-area">Service area</a></div>
-          <div className="footer-column"><h3>Services</h3><a href="#appointment">Home doorstep X-ray</a><a href="#appointment">Mobile X-ray</a><a href="#appointment">Bedside imaging</a><a href="#partners">Healthcare partnerships</a></div>
+          <div className="footer-column"><h3>Explore</h3><a href="#about">About us</a><a href="#services">Our services</a><a href="#why-us">Why choose us</a><a href="#service-area">Service area</a><a href="#faq">FAQ</a></div>
+          <div className="footer-column"><h3>Services</h3><a href="#services">Home X-ray in Erode</a><a href="#services">Mobile X-ray in Erode</a><a href="#services">Bedside X-ray in Erode</a><a href="#partners">Hospital X-ray support</a></div>
           <div className="footer-column"><h3>Get in touch</h3><a href="tel:+919842799800">Call our team</a><a href="https://wa.me/919842799800" target="_blank" rel="noreferrer">WhatsApp us</a><a href="#appointment">Request an appointment</a><span>Erode, Tamil Nadu, India</span></div>
         </div>
         <div className="page-width footer-bottom"><span>© {new Date().getFullYear()} Erode X-Ray. All rights reserved.</span><div><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div><span className="footer-tagline">20 years of experience. Imaging, made more accessible.</span></div>

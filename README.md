@@ -1,3 +1,20 @@
+# Erode X-Ray website
+
+React (Create React App) website for Erode X-Ray – home doorstep, mobile, portable and bedside X-ray services in Erode, Tamil Nadu.
+
+## SEO setup
+
+- Page title, meta description, Open Graph/Twitter tags, `en-IN` language and Erode geo tags are in `public/index.html`.
+- `MedicalBusiness`/`LocalBusiness` and `WebSite` structured data are in `public/index.html`; `FAQPage` structured data is generated from `src/data/faqs.js`.
+- Build with your live domain so canonical URLs, `sitemap.xml` and `robots.txt` are generated:
+
+  ```
+  SITE_URL=https://your-domain.com npm run build
+  ```
+
+- After deploying: verify the site in Google Search Console (paste the token into the commented `google-site-verification` tag in `public/index.html`), submit `/sitemap.xml`, and claim/verify the Erode X-Ray Google Business Profile — this is the biggest factor for "near me" and Erode map-pack rankings.
+- Add the confirmed business address, hours and email to the JSON-LD (`address`, `openingHours`, `email`) and the Google Maps embed once they are supplied. Only add Bhavani, Perundurai or other areas after coverage is confirmed.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

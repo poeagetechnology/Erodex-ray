@@ -20,6 +20,13 @@ describe('Erode X-Ray website', () => {
     expect(screen.getByRole('link', { name: /call \+91 98427 99800/i })).toHaveAttribute('href', 'tel:+919842799800');
   });
 
+  test('renders the Erode FAQ section', () => {
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: /x-ray in erode: your questions answered/i })).toBeInTheDocument();
+    expect(screen.getByText(/do you provide a home x-ray service in erode/i)).toBeInTheDocument();
+  });
+
   test('submits appointment details to WhatsApp and does not imply confirmation', () => {
     render(<App />);
     const form = screen.getByRole('heading', { name: /appointment details/i }).closest('form');
