@@ -1,5 +1,38 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
+import { isValidIndianMobile, normalisePhone } from './utils/whatsapp';
+
+function futureDate(days = 3) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+function getAppointmentForm() {
+  return screen.getByRole('form', { name: /appointment enquiry form/i });
+}
+
+function fillAppointment(form, overrides = {}) {
+  const values = {
+    name: 'Ravi Kumar',
+    phone: '98427 99800',
+    service: 'Home Doorstep X-Ray',
+    type: 'Home',
+    location: '12 Gandhi Road, Erode 638001',
+    date: futureDate(),
+    time: 'Morning (9 am – 12 pm)',
+    ...overrides,
+  };
+  const q = within(form);
+  fireEvent.change(q.getByLabelText(/^name$/i), { target: { value: values.name } });
+  fireEvent.change(q.getByLabelText(/^phone$/i), { target: { value: values.phone } });
+  fireEvent.change(q.getByLabelText(/x-ray service/i), { target: { value: values.service } });
+  fireEvent.change(q.getByLabelText(/service type/i), { target: { value: values.type } });
+  fireEvent.change(q.getByLabelText(/^location$/i), { target: { value: values.location } });
+  fireEvent.change(q.getByLabelText(/preferred date/i), { target: { value: values.date } });
+  fireEvent.change(q.getByLabelText(/preferred time/i), { target: { value: values.time } });
+}
 
 describe('Erode X-Ray website', () => {
   beforeEach(() => {
@@ -10,49 +43,91 @@ describe('Erode X-Ray website', () => {
     jest.restoreAllMocks();
   });
 
-  test('renders the service information and primary navigation', () => {
+  test('renders the cinematic hero, navigation and all six services', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/20 years of experience/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/20 years of experience\.\s*imaging comes to you\./i);
     expect(screen.getByRole('navigation', { name: /main navigation/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /imaging support, where you need it/i })).toBeInTheDocument();
-    expect(screen.getByText(/service in other locations is not confirmed/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /call \+91 98427 99800/i })).toHaveAttribute('href', 'tel:+919842799800');
+    expect(screen.getAllByRole('link', { name: /book home x-ray/i })[0]).toHaveAttribute('href', '#appointment');
+    expect(screen.getByRole('link', { name: /explore services/i })).toHaveAttribute('href', '#services');
+    ['Home Doorstep X-Ray', 'Portable X-Ray', 'Bedside X-Ray', 'Digital X-Ray', 'Chest X-Ray', 'Hospital X-Ray Support'].forEach((title) => {
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+    });
+    const phoneLinks = screen.getAllByRole('link', { name: '+91 98427 99800' });
+    expect(phoneLinks.some((link) => link.getAttribute('href') === 'tel:+919842799800')).toBe(true);
   });
 
-  test('renders the Erode FAQ section', () => {
+  test('keeps the Erode FAQ and service-area messaging', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: /x-ray in erode: your questions answered/i })).toBeInTheDocument();
     expect(screen.getByText(/do you provide a home x-ray service in erode/i)).toBeInTheDocument();
+    expect(screen.getByText(/service in other locations is not confirmed/i)).toBeInTheDocument();
   });
 
-  test('submits appointment details to WhatsApp and does not imply confirmation', () => {
+  test('opens and closes the mobile navigation', async () => {
     render(<App />);
-    const form = screen.getByRole('heading', { name: /appointment details/i }).closest('form');
+    const toggle = screen.getByRole('button', { name: /open navigation menu/i });
 
-    const appointment = within(form);
-    fireEvent.change(appointment.getByLabelText(/patient name/i), { target: { value: 'Ravi Kumar' } });
-    fireEvent.change(appointment.getByLabelText(/mobile number/i), { target: { value: '9842799800' } });
-    fireEvent.change(appointment.getByLabelText(/required x-ray service/i), { target: { value: 'Home doorstep X-ray' } });
-    fireEvent.change(appointment.getByLabelText(/service type/i), { target: { value: 'Home' } });
-    fireEvent.change(appointment.getByLabelText(/complete address/i), { target: { value: 'Erode, Tamil Nadu' } });
-    fireEvent.change(appointment.getByLabelText(/preferred date/i), { target: { value: '2027-01-05' } });
-    fireEvent.change(appointment.getByLabelText(/preferred time/i), { target: { value: 'Morning (9 am – 12 pm)' } });
+    await userEvent.click(toggle);
+    expect(screen.getByRole('button', { name: /close navigation menu/i })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('navigation', { name: /mobile navigation/i })).toBeInTheDocument();
+
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: /open navigation menu/i })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('preselects the service when enquiring from a service card', async () => {
+    render(<App />);
+
+    await userEvent.click(screen.getByRole('link', { name: /enquire about digital x-ray/i }));
+
+    expect(within(getAppointmentForm()).getByLabelText(/x-ray service/i)).toHaveValue('Digital X-Ray');
+  });
+
+  test('sends a valid enquiry to WhatsApp without implying confirmation', () => {
+    render(<App />);
+    const form = getAppointmentForm();
+
+    fillAppointment(form);
     fireEvent.submit(form);
 
-    expect(window.open).toHaveBeenCalledWith(expect.stringContaining('https://wa.me/919842799800?text='), '_blank', 'noopener,noreferrer');
-    expect(screen.getByRole('link', { name: /open whatsapp/i })).toHaveAttribute('href', expect.stringContaining('Ravi%20Kumar'));
-    expect(screen.getByRole('status')).toHaveTextContent(/appointment is pending confirmation/i);
+    expect(window.open).toHaveBeenCalledTimes(1);
+    const [url] = window.open.mock.calls[0];
+    expect(url).toContain('https://wa.me/919842799800?text=');
+    const message = decodeURIComponent(url.split('text=')[1]);
+    expect(message).toContain('Name: Ravi Kumar');
+    expect(message).toContain('Phone: 9842799800');
+    expect(message).toContain('subject to confirmation');
+    expect(within(form).getByRole('status')).toHaveTextContent(/pending confirmation/i);
   });
 
-  test('requires a valid appointment form before opening WhatsApp', () => {
+  test('validates required fields before opening WhatsApp', () => {
     render(<App />);
-    const form = screen.getByRole('heading', { name: /appointment details/i }).closest('form');
+    const form = getAppointmentForm();
 
     fireEvent.submit(form);
 
     expect(window.open).not.toHaveBeenCalled();
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(within(form).getAllByRole('alert').length).toBeGreaterThanOrEqual(6);
+    expect(within(form).queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  test('rejects invalid mobile numbers and past dates', () => {
+    render(<App />);
+    const form = getAppointmentForm();
+
+    fillAppointment(form, { phone: '12345', date: '2020-01-01' });
+    fireEvent.submit(form);
+
+    expect(window.open).not.toHaveBeenCalled();
+    expect(within(form).getByText(/valid 10-digit indian mobile number/i)).toBeInTheDocument();
+    expect(within(form).getByText(/today or a future date/i)).toBeInTheDocument();
+  });
+
+  test('normalises Indian mobile numbers', () => {
+    expect(normalisePhone('+91 98427 99800')).toBe('9842799800');
+    expect(isValidIndianMobile('098427 99800')).toBe(true);
+    expect(isValidIndianMobile('5842799800')).toBe(false);
   });
 });

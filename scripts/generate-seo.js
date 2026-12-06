@@ -16,6 +16,7 @@ if (!siteUrl) {
     .replace(/<link rel="canonical"[^>]*>/g, '')
     .replace(/<link rel="alternate" hreflang[^>]*>/g, '')
     .replace(/<meta property="og:url"[^>]*>/g, '')
+    .replace(/<meta (property="og:image"|name="twitter:image") content="__SITE_URL__[^>]*>/g, '')
     .replace(/__SITE_URL__/g, '');
   fs.writeFileSync(indexPath, html);
   process.exit(0);
