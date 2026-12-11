@@ -23,7 +23,7 @@ export default function FaqSection() {
             X-ray in Erode: <em>your questions answered.</em>
           </Reveal>
           <Reveal as="p" className="lede" delay={0.1}>
-            Can’t find what you’re looking for? <a href="#contact">Contact our team</a>.
+           Can’t find what you’re looking for? <a href="/contact">Contact our team</a>.
           </Reveal>
         </div>
         <Stagger className="faq-list" stagger={0.05}>

@@ -13,7 +13,7 @@ const highlights = [
   [CalendarCheck, 'Appointment coordination', 'Our team checks availability and confirms with you.'],
 ];
 
-export default function DoorstepSection({ onEnquire }) {
+export default function DoorstepSection() {
   return (
     <section className="doorstep" aria-labelledby="doorstep-title">
       <div className="doorstep-media">
@@ -53,7 +53,12 @@ export default function DoorstepSection({ onEnquire }) {
           >
             Request on WhatsApp
           </Button>
-          <Button href="#appointment" variant="outline" onClick={() => onEnquire('Home Doorstep X-Ray')}>Book home X-ray</Button>
+          <Button
+            href={`/appointment?service=${encodeURIComponent('Home Doorstep X-Ray')}`}
+            variant="outline"
+          >
+            Book home X-ray
+          </Button>
         </Reveal>
         <p className="fine-print">Subject to clinical suitability, service availability and appointment confirmation.</p>
       </div>

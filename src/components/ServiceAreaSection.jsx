@@ -11,17 +11,17 @@ export default function ServiceAreaSection() {
         <div className="area-copy">
           <Reveal><Eyebrow index="10">Service area</Eyebrow></Reveal>
           <Reveal as="h2" id="area-title" className="display-lg" delay={0.05}>
-            Rooted in <em>Erode.</em>
+            Serving Erode <em>&amp; nearby districts.</em>
           </Reveal>
           <Reveal as="p" className="lede" delay={0.1}>
-            Our primary location is Erode, Tamil Nadu. Share your location when you enquire and we’ll confirm whether service is available.
+            Mobile digital X-ray and doorstep service enquiries are welcome from Erode and nearby districts. Share your exact location so our team can confirm coverage.
           </Reveal>
           <Reveal className="area-location" delay={0.15}>
             <span className="area-pin"><MapPin size={20} aria-hidden="true" /></span>
-            <div><b>Erode</b><small>Tamil Nadu, India · Primary service location</small></div>
+            <div><b>Erode &amp; nearby districts</b><small>Tamil Nadu, India · Location confirmation required</small></div>
             <i>01</i>
           </Reveal>
-          <p className="fine-print">Service in other locations is not confirmed. Availability is checked individually when you enquire.</p>
+          <p className="fine-print">Service availability depends on the exact location and is confirmed by our team when you enquire.</p>
           <Reveal delay={0.2}><Button href="#appointment" variant="outline">Check service availability</Button></Reveal>
         </div>
 

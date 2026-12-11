@@ -1,3 +1,4 @@
+
 import { MessageCircle } from 'lucide-react';
 import { business } from '../data/site';
 import { whatsappUrl } from '../utils/whatsapp';
@@ -9,35 +10,39 @@ export default function Footer() {
       <div className="page-width footer-top">
         <div className="footer-brand">
           <Logo light />
-          <p>20 years of experience, bringing professional X-ray services closer to your home, hospital and bedside in Erode.</p>
-          <a className="footer-wa" href="https://wa.me/919842799800" target="_blank" rel="noopener noreferrer">
-            <MessageCircle size={18} aria-hidden="true" /> {business.phoneDisplay}
+          <p>Mobile digital X-ray and doorstep services for home visits, clinics, OT, ICU, factories and pet clinics in Erode and nearby districts.</p>
+          <a className="footer-wa" href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18} aria-hidden="true" /> {business.whatsappDisplay}
           </a>
         </div>
+
         <nav className="footer-col" aria-label="Quick links">
           <h3>Quick links</h3>
-          <a href="#about">About us</a>
-          <a href="#services">Our services</a>
-          <a href="#why-us">Why choose us</a>
-          <a href="#faq">FAQ</a>
+          <a href="/about">About us</a>
+          <a href="/services">Our services</a>
+          <a href="/about">Why choose us</a>
+          <a href="/faq">FAQ</a>
         </nav>
+
         <nav className="footer-col" aria-label="Our services">
           <h3>Our services</h3>
-          <a href="#services">Home X-ray in Erode</a>
-          <a href="#services">Mobile X-ray in Erode</a>
-          <a href="#services">Bedside X-ray in Erode</a>
-          <a href="#partners">Hospital X-ray support</a>
+          <a href="/services">Home X-ray in Erode</a>
+          <a href="/services">Mobile X-ray in Erode</a>
+          <a href="/services">Bedside X-ray in Erode</a>
+          <a href="/hospital-partners">Hospital X-ray support</a>
         </nav>
+
         <div className="footer-col">
           <h3>Service areas</h3>
-          <a href="#service-area">Erode, Tamil Nadu</a>
-          <span className="footer-note">Other locations confirmed on enquiry</span>
+          <a href="/service-areas">Erode &amp; nearby districts</a>
+          <span className="footer-note">Exact coverage confirmed on enquiry</span>
         </div>
+
         <div className="footer-col">
           <h3>Contact</h3>
-          <a href={business.phoneHref}>{business.phoneDisplay}</a>
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
-          <a href="#appointment">Request an appointment</a>
+          <a href={business.phoneHref}>Call: {business.phoneDisplay}</a>
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp: {business.whatsappDisplay}</a>
+          <a href="/appointment">Request an appointment</a>
         </div>
       </div>
 

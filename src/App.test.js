@@ -46,11 +46,11 @@ describe('Erode X-Ray website', () => {
   test('renders the cinematic hero, navigation and all six services', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/20 years of experience\.\s*imaging comes to you\./i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/mobile digital x-ray\.\s*at your doorstep\./i);
     expect(screen.getByRole('navigation', { name: /main navigation/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /book home x-ray/i })[0]).toHaveAttribute('href', '#appointment');
     expect(screen.getByRole('link', { name: /explore services/i })).toHaveAttribute('href', '#services');
-    ['Home Doorstep X-Ray', 'Portable X-Ray', 'Bedside X-Ray', 'Digital X-Ray', 'Chest X-Ray', 'Hospital X-Ray Support'].forEach((title) => {
+    ['Home Visit X-Ray', 'Clinic X-Ray Support', 'OT Imaging Support', 'ICU & Bedside X-Ray', 'Factory X-Ray Service', 'Pet Clinic X-Ray'].forEach((title) => {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
     });
     const phoneLinks = screen.getAllByRole('link', { name: '+91 98427 99800' });
@@ -62,7 +62,7 @@ describe('Erode X-Ray website', () => {
 
     expect(screen.getByRole('heading', { name: /x-ray in erode: your questions answered/i })).toBeInTheDocument();
     expect(screen.getByText(/do you provide a home x-ray service in erode/i)).toBeInTheDocument();
-    expect(screen.getByText(/service in other locations is not confirmed/i)).toBeInTheDocument();
+    expect(screen.getByText(/exact location and is confirmed by our team/i)).toBeInTheDocument();
   });
 
   test('opens and closes the mobile navigation', async () => {
@@ -80,9 +80,9 @@ describe('Erode X-Ray website', () => {
   test('preselects the service when enquiring from a service card', async () => {
     render(<App />);
 
-    await userEvent.click(screen.getByRole('link', { name: /enquire about digital x-ray/i }));
+    await userEvent.click(screen.getByRole('link', { name: /enquire about clinic x-ray support/i }));
 
-    expect(within(getAppointmentForm()).getByLabelText(/x-ray service/i)).toHaveValue('Digital X-Ray');
+    expect(within(getAppointmentForm()).getByLabelText(/x-ray service/i)).toHaveValue('Clinic X-Ray Support');
   });
 
   test('sends a valid enquiry to WhatsApp without implying confirmation', () => {
@@ -94,7 +94,7 @@ describe('Erode X-Ray website', () => {
 
     expect(window.open).toHaveBeenCalledTimes(1);
     const [url] = window.open.mock.calls[0];
-    expect(url).toContain('https://wa.me/919842799800?text=');
+    expect(url).toContain('https://wa.me/919842738800?text=');
     const message = decodeURIComponent(url.split('text=')[1]);
     expect(message).toContain('Name: Ravi Kumar');
     expect(message).toContain('Phone: 9842799800');

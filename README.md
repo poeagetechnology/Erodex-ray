@@ -1,87 +1,88 @@
-# Erode X-Ray website
+# Erode X-Ray — Visitor Website
 
-React (Create React App) website for Erode X-Ray – home doorstep, mobile, portable and bedside X-ray services in Erode, Tamil Nadu.
+A React visitor website for Erode X-Ray, built with Create React App, React 19, Framer Motion and Lucide icons.
 
-## SEO setup
+## Current project scope
 
-- Page title, meta description, Open Graph/Twitter tags, `en-IN` language and Erode geo tags are in `public/index.html`.
-- `MedicalBusiness`/`LocalBusiness` and `WebSite` structured data are in `public/index.html`; `FAQPage` structured data is generated from `src/data/faqs.js`.
-- Build with your live domain so canonical URLs, `sitemap.xml` and `robots.txt` are generated:
+- Premium single-page visitor website with responsive layouts.
+- Six service categories: Home Visit, Clinic, OT, ICU/Bedside, Factory and Pet Clinic.
+- Appointment enquiry form with client-side validation and WhatsApp hand-off.
+- Hospital / clinic partnership enquiry section.
+- FAQ, contact, service-area and visitor information sections.
+- SEO metadata, structured data, Open Graph/Twitter metadata, sitemap and robots generation.
+- No database, backend or admin dashboard. Enquiries are handed to the team through WhatsApp; submitting the form does not confirm an appointment.
 
-  ```
-  SITE_URL=https://your-domain.com npm run build
-  ```
+## Business details currently configured
 
-- After deploying: verify the site in Google Search Console (paste the token into the commented `google-site-verification` tag in `public/index.html`), submit `/sitemap.xml`, and claim/verify the Erode X-Ray Google Business Profile — this is the biggest factor for "near me" and Erode map-pack rankings.
-- Add the confirmed business address, hours and email to the JSON-LD (`address`, `openingHours`, `email`) and the Google Maps embed once they are supplied. Only add Bhavani, Perundurai or other areas after coverage is confirmed.
+- Website: https://erodexray.com
+- Call: +91 98427 99800
+- WhatsApp: +91 98427 38800
+- Service area: Erode and nearby districts, Tamil Nadu, India
 
-# Getting Started with Create React App
+The business email, exact street address, confirmed operating hours and exact map embed are intentionally not fabricated. Add them in `src/data/site.js` after the business owner confirms the details.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Requirements
 
-## Available Scripts
+- Node.js 18 or newer (Node 20 LTS recommended)
+- npm 9 or newer
 
-In the project directory, you can run:
+## Run locally
 
-### `npm start`
+```bash
+npm ci
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open http://localhost:3000.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Test and production build
 
-### `npm test`
+```bash
+npm test -- --watchAll=false
+npm run build
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The production build runs `scripts/generate-seo.js` after Create React App finishes. `.env.production` sets the public canonical origin to `https://erodexray.com`, so the build injects canonical, hreflang and social URLs and generates `build/sitemap.xml` and `build/robots.txt`.
 
-### `npm run build`
+If the domain changes, update `REACT_APP_SITE_URL` in `.env.production` before building. It must be an HTTPS origin, for example `https://example.com` (no path or trailing slash required).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Deploy to Vercel
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Import the project folder/repository into Vercel.
+2. Vercel reads `vercel.json`; the build command is `npm run build` and the output directory is `build`.
+3. Keep the production domain set to `erodexray.com` and `www.erodexray.com` as required by your domain preference. Set one as the primary domain and configure the other to redirect in Vercel.
+4. If you override build environment variables in Vercel, set `REACT_APP_SITE_URL=https://erodexray.com` for Production, Preview and Development as appropriate. Preview deployments should ideally use their own canonical policy rather than indexing preview URLs.
+5. After deployment, open the production URL and test the phone, WhatsApp, appointment and partnership links on desktop and mobile.
+6. Submit `https://erodexray.com/sitemap.xml` in Google Search Console after verifying domain ownership.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+`vercel.json` adds baseline response headers: MIME sniffing protection, a strict-origin referrer policy, disabled camera/microphone/geolocation permissions, and same-origin framing. It also enables long-lived immutable caching for CRA's fingerprinted `/static/` assets.
 
-### `npm run eject`
+## Safe replacement workflow
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Keep a backup of the currently deployed project before replacing files.
+2. Extract the complete ZIP while preserving the `Erodex-ray-main` project folder.
+3. In the project root (the folder containing `package.json`), run `npm ci`.
+4. Run `npm test -- --watchAll=false` and `npm run build`.
+5. Deploy the tested project to Vercel. Do not upload only the `src` folder; the complete project, public assets, scripts and configuration are required.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```text
+public/                 Static HTML, icons, manifest and crawler files
+scripts/                Post-build SEO generation
+src/components/         Page sections and reusable UI components
+src/data/               Business, service, navigation and FAQ content
+src/assets/images/      Website image assets
+src/hooks/              Reusable React hooks
+src/utils/              WhatsApp and form validation helpers
+vercel.json             Vercel build and response-header configuration
+.env.production         Public production canonical URL
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Important content and operational notes
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Confirm service availability, location coverage and appointment details with the Erode X-Ray team before promising a visit.
+- The appointment form opens WhatsApp with the enquiry text; the visitor must send that message.
+- Do not collect or request sensitive medical records through the website enquiry form.
+- Do not add a public admin login or pretend to persist enquiries without an approved secure backend/storage decision.
+- Confirm the business email, street address, opening/service hours, map pin and any professional credentials before publishing them.
