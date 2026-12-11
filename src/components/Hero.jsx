@@ -49,10 +49,10 @@ export default function Hero() {
             transition={{ duration: 0.9, ease, delay: 0.15 }}
           >
             <span className="hero-kicker">
-              <i aria-hidden="true" /> Home &amp; mobile X-ray service in Erode
+              <i aria-hidden="true" /> 24×7 mobile digital X-ray · Erode &amp; nearby districts
             </span>
             <span className="hero-title">
-              20 Years of Experience. <em>Imaging Comes to You.</em>
+              Mobile Digital X-Ray. <em>At Your Doorstep.</em>
             </span>
           </motion.h1>
           <motion.p
@@ -61,7 +61,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 0.35 }}
           >
-            Professional mobile X-ray services delivered to your home, hospital or bedside in Erode.
+            Doorstep mobile digital X-ray services for homes, clinics, OT, ICU, factories and pet clinics across Erode and nearby districts.
           </motion.p>
           <motion.div
             className="hero-actions"
@@ -93,7 +93,7 @@ export default function Hero() {
 
           <motion.div className="glass-panel panel-a" {...float(0)}>
             <span className="panel-icon"><Home size={18} aria-hidden="true" /></span>
-            <div><b>Home doorstep imaging</b><small>Subject to availability</small></div>
+            <div><b>24×7 mobile X-ray service</b><small>Call to confirm availability</small></div>
           </motion.div>
           <motion.div className="glass-panel panel-b" {...float(1.2, 12)}>
             <span className="panel-icon"><Stethoscope size={18} aria-hidden="true" /></span>
@@ -113,7 +113,7 @@ export default function Hero() {
 }
 
 export function Marquee() {
-  const items = ['Home X-ray', 'Mobile X-ray', 'Bedside imaging', 'Portable radiography', 'Digital X-ray', 'Erode, Tamil Nadu'];
+  const items = ['Home Visit', 'Clinic', 'OT', 'ICU', 'Factory', 'Pet Clinic', 'Erode & nearby districts', '24×7 Mobile Digital X-Ray'];
   return (
     <div className="marquee" aria-hidden="true">
       <div className="marquee-track">

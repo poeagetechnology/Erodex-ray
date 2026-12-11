@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
 import { navLinks } from '../data/site';
@@ -9,10 +9,16 @@ import { Logo } from './ui/Brand';
 export default function Header() {
   const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
+  const menuToggleRef = useRef(null);
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', open);
-    const onKey = (event) => event.key === 'Escape' && setOpen(false);
+    const onKey = (event) => {
+      if (event.key === 'Escape' && open) {
+        setOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.classList.remove('menu-open');
@@ -53,6 +59,7 @@ export default function Header() {
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
+          ref={menuToggleRef}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}

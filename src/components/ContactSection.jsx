@@ -38,10 +38,10 @@ export default function ContactSection() {
         <div className="contact-grid">
           <Stagger as="ul" className="details" stagger={0.07}>
             <Detail icon={Phone} label="Phone"><a href={business.phoneHref}>{business.phoneDisplay}</a></Detail>
-            <Detail icon={MessageCircle} label="WhatsApp"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{business.phoneDisplay}</a></Detail>
+            <Detail icon={MessageCircle} label="WhatsApp"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a></Detail>
             <Detail icon={Mail} label="Email">{email ? <a href={`mailto:${email}`}>{email}</a> : pending}</Detail>
             <Detail icon={MapPin} label="Location"><span>{address || business.location}</span></Detail>
-            <Detail icon={Clock} label="Business hours">{hours ? <span>{hours}</span> : pending}</Detail>
+            <Detail icon={Clock} label="Service information">{hours ? <span>{hours}</span> : <span>24×7 enquiry access · Call to confirm service availability</span>}</Detail>
           </Stagger>
 
           <Reveal className="map-card" delay={0.1}>

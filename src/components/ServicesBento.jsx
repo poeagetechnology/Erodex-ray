@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, BedDouble, Building2, Home, ScanLine, Smartphone, Bone } from 'lucide-react';
+import { Activity, ArrowUpRight, BedDouble, Building2, Factory, Home, PawPrint } from 'lucide-react';
 import { services } from '../data/site';
 import { Eyebrow } from './ui/Brand';
 import { Reveal, Stagger, StaggerItem } from './ui/Reveal';
 
-const icons = { home: Home, portable: Smartphone, bedside: BedDouble, digital: ScanLine, chest: Bone, hospital: Building2 };
+const icons = { home: Home, clinic: Building2, ot: Activity, icu: BedDouble, factory: Factory, pet: PawPrint };
 
 function ServiceTile({ service, onEnquire }) {
   const Icon = icons[service.id];
@@ -44,13 +44,13 @@ export default function ServicesBento({ onEnquire }) {
       <div className="page-width">
         <div className="section-head">
           <div>
-            <Reveal><Eyebrow index="02">Our specialised X-ray services</Eyebrow></Reveal>
+            <Reveal><Eyebrow index="02">Mobile digital X-ray services</Eyebrow></Reveal>
             <Reveal as="h2" id="services-title" className="display-lg" delay={0.05}>
               Imaging support, <em>where you need it.</em>
             </Reveal>
           </div>
           <Reveal as="p" className="section-note" delay={0.1}>
-            Mobile and digital X-ray services in Erode. Every enquiry is coordinated based on clinical suitability and service availability.
+            Doorstep X-ray support for home visits, clinics, OT, ICU, factories and pet clinics in Erode and nearby districts.
           </Reveal>
         </div>
 

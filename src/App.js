@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Hero, { Marquee } from './components/Hero';
+import VisitorHub from './components/VisitorHub';
 import ExperienceSection from './components/ExperienceSection';
 import ServicesBento from './components/ServicesBento';
 import DoorstepSection from './components/DoorstepSection';
@@ -27,6 +28,7 @@ function App() {
       <main id="main">
         <Hero />
         <Marquee />
+        <VisitorHub />
         <ExperienceSection />
         <ServicesBento onEnquire={chooseService} />
         <DoorstepSection onEnquire={chooseService} />
