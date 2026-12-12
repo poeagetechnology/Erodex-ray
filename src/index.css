@@ -3586,3 +3586,362 @@ textarea:disabled {
     flex-wrap: wrap;
   }
 }
+
+
+
+/* =========================================
+   ERODE X-RAY - DESKTOP FLOATING ACTIONS
+   Light Premium Healthcare Design
+========================================= */
+
+.desktop-floating-actions {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  z-index: 100;
+}
+
+.floating-action {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+  box-shadow: 0 5px 18px rgba(40, 100, 130, 0.12);
+}
+
+.floating-call {
+  background: #e4f3ff;
+  color: #2784c7;
+  border: 1px solid #c9e7fb;
+}
+
+.floating-whatsapp {
+  background: #e4f8ed;
+  color: #20a568;
+  border: 1px solid #c9eedb;
+}
+
+.floating-action:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px rgba(40, 100, 130, 0.18);
+}
+
+.floating-call:hover {
+  background: #d5edff;
+}
+
+.floating-whatsapp:hover {
+  background: #d4f3e2;
+}
+
+.floating-action:focus-visible {
+  outline: 3px solid #65bde8;
+  outline-offset: 4px;
+}
+
+/* Hide desktop floating buttons on tablet and mobile.
+   Existing MobileCta will continue working. */
+
+@media (max-width: 1120px) {
+  .desktop-floating-actions {
+    display: none;
+  }
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-action {
+    transition: none;
+  }
+}
+
+
+
+/* =========================================
+   BACK TO TOP - LIGHT HEALTHCARE DESIGN
+========================================= */
+
+.floating-back-to-top {
+  background: #eef7ff;
+  color: #398bc5;
+  border: 1px solid #d4eafa;
+  cursor: pointer;
+  font: inherit;
+  animation: backToTopAppear 0.25s ease;
+}
+
+.floating-back-to-top:hover {
+  background: #dcefff;
+  color: #247bb9;
+}
+
+@keyframes backToTopAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* X-ray sample gallery */
+.xray-gallery {
+  background: var(--ice);
+}
+
+.xray-gallery-grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.xray-gallery-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.xray-gallery-image {
+  align-items: center;
+  background: #08111d;
+  display: flex;
+  height: 340px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.xray-gallery-image img {
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.xray-gallery-open {
+  background: rgba(11, 23, 40, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  bottom: 14px;
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  padding: 8px 14px;
+  position: absolute;
+  right: 14px;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+}
+
+.xray-gallery-image:hover .xray-gallery-open,
+.xray-gallery-image:focus-visible .xray-gallery-open {
+  opacity: 1;
+}
+
+.xray-gallery-caption {
+  padding: 18px 20px 20px;
+}
+
+.xray-gallery-caption h3 {
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.xray-gallery-caption p,
+.xray-gallery-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.xray-gallery-note {
+  margin-top: 24px;
+  max-width: 850px;
+}
+
+@media (max-width: 900px) {
+  .xray-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .xray-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .xray-gallery-image {
+    height: 380px;
+  }
+
+  .xray-gallery-open {
+    opacity: 1;
+  }
+}
+
+
+
+/* X-ray image preview modal */
+
+.xray-gallery-image {
+  border: 0;
+  cursor: zoom-in;
+  padding: 0;
+  width: 100%;
+}
+
+.xray-preview-overlay {
+  align-items: center;
+  background: rgba(3, 9, 17, 0.92);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 28px;
+  position: fixed;
+  z-index: 2000;
+}
+
+.xray-preview-dialog {
+  align-items: center;
+  display: flex;
+  height: min(90vh, 900px);
+  justify-content: center;
+  max-width: 1200px;
+  position: relative;
+  width: 100%;
+}
+
+.xray-preview-content {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  max-width: calc(100% - 112px);
+  width: 100%;
+}
+
+.xray-preview-content>img {
+  flex: 1;
+  height: 0;
+  max-height: calc(100% - 76px);
+  object-fit: contain;
+  width: 100%;
+}
+
+.xray-preview-caption {
+  align-items: center;
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  padding-top: 14px;
+  width: 100%;
+}
+
+.xray-preview-caption h3 {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.xray-preview-caption p,
+.xray-preview-caption>span {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.82rem;
+}
+
+.xray-preview-close,
+.xray-preview-nav {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: var(--white);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.xray-preview-close:hover,
+.xray-preview-nav:hover {
+  background: rgba(22, 197, 232, 0.35);
+  transform: scale(1.05);
+}
+
+.xray-preview-close {
+  font-size: 2rem;
+  height: 46px;
+  line-height: 1;
+  right: 0;
+  top: 0;
+  width: 46px;
+  z-index: 2;
+}
+
+.xray-preview-nav {
+  font-size: 2.5rem;
+  height: 52px;
+  line-height: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  z-index: 2;
+}
+
+.xray-preview-nav:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+.xray-preview-previous {
+  left: 0;
+}
+
+.xray-preview-next {
+  right: 0;
+}
+
+@media (max-width: 600px) {
+  .xray-preview-overlay {
+    padding: 16px 10px;
+  }
+
+  .xray-preview-dialog {
+    height: 88vh;
+  }
+
+  .xray-preview-content {
+    max-width: calc(100% - 68px);
+  }
+
+  .xray-preview-nav {
+    height: 42px;
+    width: 42px;
+  }
+
+  .xray-preview-close {
+    height: 40px;
+    width: 40px;
+  }
+}

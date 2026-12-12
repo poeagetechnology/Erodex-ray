@@ -35,14 +35,16 @@ export const business = {
   mapsSearchUrl: 'https://www.google.com/maps/search/?api=1&query=Erode,Tamil+Nadu,India',
 };
 
+
 export const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'How it works', href: '/how-it-works' },
-  { label: 'Why us', href: '/about' },
+  { label: 'Why us', href: '/about#why-us' },
   { label: 'Service area', href: '/service-areas' },
   { label: 'Contact', href: '/contact' },
 ];
+
 
 export const services = [
   {

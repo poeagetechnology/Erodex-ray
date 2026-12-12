@@ -1,9 +1,10 @@
 
 import { MotionConfig } from 'framer-motion';
-
+import { useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import MobileCta from './components/MobileCta';
+import FloatingActions from './components/FloatingActions';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -46,6 +47,35 @@ function App() {
 
   const currentPage = pages[pathname] || <Home />;
 
+
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+
+      if (!hash) return;
+
+      const targetId = decodeURIComponent(hash.substring(1));
+
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      });
+    };
+
+    // Initial page load
+    scrollToHash();
+
+    // Same page hash changes
+    window.addEventListener('hashchange', scrollToHash);
+
+    return () => {
+      window.removeEventListener('hashchange', scrollToHash);
+    };
+  }, [pathname]);
+
+
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
@@ -61,6 +91,8 @@ function App() {
       <Footer />
 
       <MobileCta />
+      <FloatingActions />
+
     </MotionConfig>
   );
 }
